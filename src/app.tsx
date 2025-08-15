@@ -73,7 +73,16 @@ export const layout = ({ initialState }: LayoutParams) => {
       content: initialState?.currentUser?.nickname,
     },
     contentStyle: { padding: 0 },
-    footerRender: () => <Footer />,
+    footerRender: (props) => {
+      // @ts-ignore
+      const breadcrumb = props.breadcrumb as Record<any, any>;
+      const route = props.location?.pathname ? breadcrumb[props.location?.pathname] : undefined;
+      if (route && route.footerRender === false) {
+        // 做一些兼容，因为某些原因，如果不这样处理的话，页脚会出现闪烁（先显示，再隐藏）
+        return undefined;
+      }
+      return (<Footer />);
+    },
     onPageChange: (location) => {
       // 如果没有登录，重定向到 login
       if (!initialState?.currentUser && location?.pathname !== loginPath) {

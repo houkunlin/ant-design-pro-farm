@@ -8,9 +8,42 @@ import type React from 'react';
  * 菜单类型
  */
 export type IMenu = Omit<Route, 'path' | 'icon' | 'children'> & {
+  /**
+   * 访问路径
+   */
   path: keyof FileRoutesByPath | keyof FileRoutesByTo | string;
+  /**
+   * 菜单图标
+   */
   icon?: React.ReactNode | IconKeyType | string;
+  /**
+   * 子菜单
+   */
   children?: IMenu[];
+  /**
+   * 不显示顶栏
+   *
+   * @see https://umijs.org/docs/max/layout-menu#xxxrender
+   */
+  headerRender?: boolean;
+  /**
+   * 不显示页脚
+   *
+   * @see https://umijs.org/docs/max/layout-menu#xxxrender
+   */
+  footerRender?: boolean;
+  /**
+   * 不显示菜单
+   *
+   * @see https://umijs.org/docs/max/layout-menu#xxxrender
+   */
+  menuRender?: boolean;
+  /**
+   * 不显示菜单的 title 和 logo
+   *
+   * @see https://umijs.org/docs/max/layout-menu#xxxrender
+   */
+  menuHeaderRender?: boolean;
 };
 
 /**

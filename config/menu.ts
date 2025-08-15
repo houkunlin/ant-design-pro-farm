@@ -6,7 +6,7 @@ const menus = defineMenu({
     {
       path: '/',
       name: 'home',
-      icon: 'home'
+      icon: 'home',
     },
   ]
 });
