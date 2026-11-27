@@ -29,7 +29,7 @@ export default function Login() {
             minWidth: 280,
             maxWidth: '75vw',
           }}
-          logo={<img alt="logo" src="/logo.svg" />}
+          logo={<img alt="logo" src="./logo.svg" />}
           title="Ant Design"
           subTitle={<></>}
           initialValues={{
