@@ -2,10 +2,9 @@ import { useInitialState } from "@/models";
 import { outLogin } from '@/services/ant-design-pro/api';
 import { LogoutOutlined, UserOutlined, } from '@ant-design/icons';
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
-import { Spin } from 'antd';
+import { Spin, type MenuProps } from 'antd';
 import { createStyles } from 'antd-style';
 import { isNil } from 'es-toolkit';
-import type { MenuInfo } from 'rc-menu/lib/interface';
 import React, { useCallback } from 'react';
 import { flushSync } from 'react-dom';
 import HeaderDropdown from '../HeaderDropdown';
@@ -14,6 +13,8 @@ export type GlobalHeaderRightProps = {
   menu?: boolean;
   children?: React.ReactNode;
 };
+
+type MenuInfo = Parameters<NonNullable<MenuProps['onClick']>>[0];
 
 export const AvatarName = () => {
   const { initialState } = useInitialState();
