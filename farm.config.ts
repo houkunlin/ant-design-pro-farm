@@ -4,7 +4,6 @@ import farmLessPlugin from '@farmfe/js-plugin-less';
 import farmJsPluginSvgr from '@farmfe/js-plugin-svgr';
 import { tanstackRouter } from '@tanstack/router-plugin/vite';
 import * as path from 'node:path';
-import antdLess from './antd-less';
 
 const isDev = process.env.NODE_ENV === 'development';
 const isProd = process.env.NODE_ENV === 'production';
@@ -72,11 +71,7 @@ export default defineConfig({
         style: isDev ? 'expanded' : 'compressed',
       },
     ],
-    farmLessPlugin({
-      lessOptions: {
-        modifyVars: antdLess.v5Vars,
-      },
-    }),
+    farmLessPlugin({}),
     // PostCSS 处理
     // farmPostcssPlugin(),
     // 集成 svgr。SVGR 是一个用于将 SVG 转换为 React 组件的工具，Farm 提供了 Js 插件来支持 SVGR

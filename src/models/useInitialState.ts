@@ -1,6 +1,6 @@
 import getAccess from "@/access.ts";
 import type { AccessType } from "@/models/useAccess.ts";
-import type { Settings as LayoutSettings } from "@ant-design/pro-layout";
+import type { Settings as LayoutSettings } from "@ant-design/pro-components/layout";
 import { create } from "zustand";
 
 export type InitialStateType = {

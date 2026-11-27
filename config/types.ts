@@ -1,6 +1,6 @@
 import type { IconKeyType } from '@/components/Icon/types';
 import type { FileRoutesByTo } from '@/routeTree.gen';
-import type { Route } from '@ant-design/pro-layout/es/typing';
+import type { Route } from '@ant-design/pro-components/es/layout/typing.js';
 import type { FileRoutesByPath } from '@tanstack/react-router';
 import type React from 'react';
 

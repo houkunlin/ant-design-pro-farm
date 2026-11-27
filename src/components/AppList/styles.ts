@@ -2,9 +2,7 @@ import type { ProAliasToken } from "@ant-design/pro-components";
 import { resetComponent, useStyle as useAntdStyle } from "@ant-design/pro-components";
 import type { GenerateStyle } from "antd/es/theme/interface";
 
-const genAppsLogoComponentsSimpleListStyle: GenerateStyle<
-  ProAliasToken
-> = (token) => {
+const genAppsLogoComponentsSimpleListStyle = ((token: ProAliasToken) => {
   return {
     '&-content': {
       maxHeight: 'calc(100vh - 48px)',
@@ -89,11 +87,9 @@ const genAppsLogoComponentsSimpleListStyle: GenerateStyle<
       },
     },
   };
-};
+}) as GenerateStyle<ProAliasToken>;
 
-const genAppsLogoComponentsDefaultListStyle: GenerateStyle<
-  ProAliasToken
-> = (token) => {
+const genAppsLogoComponentsDefaultListStyle = ((token: ProAliasToken) => {
   return {
     '&-content': {
       maxHeight: 'calc(100vh - 48px)',
@@ -163,7 +159,7 @@ const genAppsLogoComponentsDefaultListStyle: GenerateStyle<
       },
     },
   };
-};
+}) as GenerateStyle<ProAliasToken>;
 
 const genAppsLogoComponentsStyle: GenerateStyle<ProAliasToken & { componentCls: string }> = (
   token,
@@ -224,6 +220,6 @@ export function useAppListStyles(prefixCls: string) {
       componentCls: `.${prefixCls}`,
     };
 
-    return [genAppsLogoComponentsStyle(proCardToken)];
+    return genAppsLogoComponentsStyle(proCardToken) as any;
   });
 }

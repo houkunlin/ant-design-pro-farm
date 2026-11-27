@@ -1,6 +1,7 @@
 import type { AppListProps } from "@ant-design/pro-components";
-import { SimpleContent } from "@ant-design/pro-layout/es/components/AppsLogoComponents/SimpleContent";
-import { DefaultContent } from "@ant-design/pro-layout/es/components/AppsLogoComponents/DefaultContent";
+import type React from "react";
+import { SimpleContent } from "@ant-design/pro-components/es/layout/components/AppsLogoComponents/SimpleContent.js";
+import { DefaultContent } from "@ant-design/pro-components/es/layout/components/AppsLogoComponents/DefaultContent.js";
 import { useAppListStyles } from "./styles.ts";
 
 /**
@@ -13,7 +14,7 @@ function AppList(props: { appList: AppListProps }) {
 
   const baseClassName = `ant-pro-layout-apps`;
   const { wrapSSR, hashId } = useAppListStyles(baseClassName);
-  const isSimple = appList?.some((app) => {
+  const isSimple = appList?.some((app: { desc?: React.ReactNode }) => {
     return !app?.desc;
   });
 

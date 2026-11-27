@@ -1,5 +1,5 @@
 import type { ProSettings } from '@ant-design/pro-components';
-import type { ProTokenType } from "@ant-design/pro-provider";
+import type { ProTokenType } from "@ant-design/pro-components/provider";
 
 /**
  * @name
