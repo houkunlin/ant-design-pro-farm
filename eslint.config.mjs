@@ -1,4 +1,5 @@
-import pluginRouter from '@tanstack/eslint-plugin-router'
+import js from '@eslint/js';
+import globals from 'globals';
 
 export default [
   {
@@ -11,27 +12,26 @@ export default [
       'dist/**',
       '.umi/**',
       'mock/**',
+      'src/routeTree.gen.ts',
     ],
   },
   {
-    plugins: {
-      '@tanstack/router': pluginRouter,
-    },
-    globals: {
-      page: true,
-      REACT_APP_ENV: true,
+    // TypeScript 7 不再提供 typescript-eslint 所需的 JS API，
+    // TS/TSX 由 oxlint 检查，这里只负责 JS/配置文件。
+    files: ['**/*.{js,jsx,mjs,cjs}'],
+    languageOptions: {
+      ecmaVersion: 'latest',
+      sourceType: 'module',
+      globals: {
+        ...globals.browser,
+        ...globals.node,
+        page: 'readonly',
+        REACT_APP_ENV: 'readonly',
+      },
     },
     rules: {
-      // 安全禁用 'React' must be in scope when using JSX 警告
-      'react/react-in-jsx-scope': 'off',
-      'react/jsx-uses-react': 'off',
-      //   "tailwindcss/no-custom-classname": "off",
-      //   "@typescript-eslint/no-unused-expressions": "off",
-      //   "@typescript-eslint/ban-types": "off",
-      '@typescript-eslint/no-floating-promises': ['error', {
-        'ignoreVoid': true,
-      }],
-      '@tanstack/router/create-route-property-order': 'error',
+      ...js.configs.recommended.rules,
+      'no-console': 'off',
     },
   },
-]
+];
