@@ -8,6 +8,7 @@
     "strict": true
   },
   "include": [
-    "farm.config.ts"
+    "farm.config.ts",
+    "vitest.config.mts"
   ]
 }
