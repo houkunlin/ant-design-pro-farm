@@ -1,8 +1,9 @@
 import bg1 from '@/assets/images/C2TWRpJpiC0AAAAAAAAAAAAAFl94AQBr.webp';
 import bg2 from '@/assets/images/F6vSTbj8KpYAAAAAAAAAAAAAFl94AQBr.webp';
 import { AvatarDropdown, AvatarName, Footer, Question } from "@/components";
+import { queryClient } from '@/config/react-query';
 import type { InitialStateType, UseInitialStateType } from "@/models";
-import { currentUser as queryCurrentUser } from '@/services/ant-design-pro/api';
+import { currentUserQueryOptions } from '@/services/ant-design-pro/queries';
 import type { RequestConfig } from "@/utils";
 import { type ProLayoutProps, type Settings as LayoutSettings } from '@ant-design/pro-components';
 import { Link } from "@tanstack/react-router";
@@ -30,7 +31,10 @@ function getCurrentPathname() {
 export async function getInitialState(): Promise<InitialStateType> {
   const fetchUserInfo = async () => {
     try {
-      return await queryCurrentUser({ skipErrorHandler: true });
+      return await queryClient.fetchQuery({
+        ...currentUserQueryOptions,
+        staleTime: 0,
+      });
     } catch (error) {
       console.log('fetchUserInfo', error);
       // history.push(loginPath);

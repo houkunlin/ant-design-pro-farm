@@ -1,4 +1,5 @@
 import NotFound404 from "@/404.tsx";
+import AntdFeedback from "@/components/AntdFeedback";
 import type { RouteContextType } from "@/config";
 import Loading from "@/loading.tsx";
 import { createRootRouteWithContext, HeadContent, Link, Outlet, Scripts } from '@tanstack/react-router'
@@ -20,6 +21,7 @@ function RootLayout() {
   return <>
     <HeadContent />
     <App>
+      <AntdFeedback />
       <Outlet />
     </App>
     <Scripts />
