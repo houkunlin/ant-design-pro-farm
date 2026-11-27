@@ -1,7 +1,5 @@
-import NotFound404 from "@/404.tsx";
 import AntdFeedback from "@/components/AntdFeedback";
 import type { RouteContextType } from "@/config";
-import Loading from "@/loading.tsx";
 import { createRootRouteWithContext, HeadContent, Link, Outlet } from '@tanstack/react-router'
 import { App, Button, Result, Space } from "antd";
 import { lazy, Suspense } from "react";
@@ -12,8 +10,6 @@ const Devtools = process.env.NODE_ENV === 'development'
 
 export const Route = createRootRouteWithContext<RouteContextType>()({
   component: RootLayout,
-  notFoundComponent: NotFound404,
-  pendingComponent: Loading,
   errorComponent: RootErrorComponent,
 });
 
