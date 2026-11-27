@@ -2,6 +2,18 @@ import pluginRouter from '@tanstack/eslint-plugin-router'
 
 export default [
   {
+    ignores: [
+      'lambda/**',
+      'scripts/**',
+      'config/**',
+      '.history/**',
+      'public/**',
+      'dist/**',
+      '.umi/**',
+      'mock/**',
+    ],
+  },
+  {
     plugins: {
       '@tanstack/router': pluginRouter,
     },

@@ -8,7 +8,6 @@
     "strict": true
   },
   "include": [
-    "farm.config.ts",
-    "antd-less.ts"
+    "farm.config.ts"
   ]
 }
