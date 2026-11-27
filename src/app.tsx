@@ -11,6 +11,20 @@ import defaultSettings from '../config/defaultSettings';
 const loginPath = '/user/login';
 
 /**
+ * 获取当前路由 pathname。
+ *
+ * 项目使用 createHashHistory，地址栏形如 `/#/user/login`，
+ * 此时 window.location.pathname 始终是 `/`，需要从 hash 中取真实路径。
+ */
+function getCurrentPathname() {
+  const hash = window.location.hash.replace(/^#/, '');
+  if (!hash) {
+    return window.location.pathname;
+  }
+  return hash.split('?')[0] || '/';
+}
+
+/**
  * @see  https://umijs.org/zh-CN/plugins/plugin-initial-state
  * */
 export async function getInitialState(): Promise<InitialStateType> {
@@ -27,8 +41,7 @@ export async function getInitialState(): Promise<InitialStateType> {
   const settings = { ...defaultSettings } as Partial<LayoutSettings>;
 
   // 如果不是登录页面，执行
-  const { location } = window;
-  if (location.pathname !== loginPath) {
+  if (getCurrentPathname() !== loginPath) {
     const currentUser = await fetchUserInfo();
     return {
       fetchUserInfo,
