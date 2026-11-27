@@ -1,10 +1,13 @@
 import NotFound404 from "@/404.tsx";
 import type { RouteContextType } from "@/config";
 import Loading from "@/loading.tsx";
-import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { createRootRouteWithContext, HeadContent, Link, Outlet, Scripts } from '@tanstack/react-router'
-import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
 import { App, Button, Result, Space } from "antd";
+import { lazy, Suspense } from "react";
+
+const Devtools = process.env.NODE_ENV === 'development'
+  ? lazy(() => import('@/components/Devtools'))
+  : null;
 
 export const Route = createRootRouteWithContext<RouteContextType>()({
   component: RootLayout,
@@ -20,8 +23,11 @@ function RootLayout() {
       <Outlet />
     </App>
     <Scripts />
-    {process.env.NODE_ENV === 'development' && <TanStackRouterDevtools />}
-    {process.env.NODE_ENV === 'development' && <ReactQueryDevtools initialIsOpen={false} />}
+    {Devtools && (
+      <Suspense fallback={null}>
+        <Devtools />
+      </Suspense>
+    )}
   </>
 }
 
