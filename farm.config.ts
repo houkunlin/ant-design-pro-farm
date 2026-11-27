@@ -27,7 +27,6 @@ export default defineConfig({
         '@/': path.join(process.cwd(), 'src'),
       },
     },
-    external: ['node:fs'],
     sourcemap: isDev ? 'all' : false,
     runtime: {
       isolate: true,
