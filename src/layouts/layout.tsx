@@ -30,7 +30,7 @@ export default function Layout() {
       return { ...defaultSettings, ...initialState.settings };
     }
     return { ...defaultSettings };
-  }, [initialState?.settings]);
+  }, [initialState]);
 
   const runtimeConfig = useMemo(() => layout({ initialState, setInitialState }), [initialState, setInitialState]);
 

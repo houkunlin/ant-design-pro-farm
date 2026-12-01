@@ -2,7 +2,7 @@ import { getAccessToken } from "@/utils/access-token";
 import isNil from "@/utils/lodash/isNil";
 
 const reg =
-  /(((^https?:(?:\/\/)?)(?:[-;:&=\+\$,\w]+@)?[A-Za-z0-9.-]+(?::\d+)?|(?:www.|[-;:&=\+\$,\w]+@)[A-Za-z0-9.-]+)((?:\/[\+~%\/.\w-_]*)?\??(?:[-\+=&;%@.\w_]*)#?(?:[\w]*))?)$/;
+  /(((^https?:(?:\/\/)?)(?:[-;:&=$,\w]+@)?[A-Za-z0-9.-]+(?::\d+)?|(?:www.|[-;:&=$,\w]+@)[A-Za-z0-9.-]+)((?:\/[+~%/.\w-_]*)?\??(?:[-+=&;%@.\w_]*)#?(?:[\w]*))?)$/;
 
 function serializeParams(params: any) {
   return new URLSearchParams(

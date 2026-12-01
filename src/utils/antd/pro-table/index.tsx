@@ -120,7 +120,7 @@ export function tableAlertOptionRender<T>(options?: TableAlertOptionRenderOption
         onCancel: options?.onDeleteCancel,
       });
 
-    }, [options, props, selectedRowKeys]);
+    }, [props, selectedRowKeys]);
 
     const deleteBtn = (<Typography.Link
       disabled={selectedRowKeys?.length === 0}

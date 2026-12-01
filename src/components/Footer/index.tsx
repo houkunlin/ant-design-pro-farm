@@ -3,9 +3,11 @@ import { DefaultFooter } from '@ant-design/pro-components';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
+// 年份在模块加载时计算一次，避免渲染期调用不纯函数（react/purity）
+const currentYear = new Date().getFullYear();
+
 const Footer: React.FC = () => {
   const { t } = useTranslation();
-  const currentYear = new Date().getFullYear();
 
   return (
     <DefaultFooter

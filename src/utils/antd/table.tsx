@@ -148,10 +148,10 @@ export function useAntdTableProBasicAction<T>(opts: {
             key: 'jumpAddPath',
             // @ts-ignore
             to: opts.addPath,
-            children: <Button type="primary">
-              <PlusOutlined /> 新增
-            </Button>,
-          }),
+          },
+          <Button type="primary">
+            <PlusOutlined /> 新增
+          </Button>),
           ...(children ?? []),
         ];
       }
