@@ -20,7 +20,6 @@ import dayjs from 'dayjs';
 // @ts-ignore
 import JSONBigNumber from 'json-bignumber';
 import { useEffect, useState } from 'react';
-import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 
 const history = createHashHistory();
@@ -95,9 +94,6 @@ function TanStackApp() {
   if (loading) {
     // 页面初始化中，数据加载中
     return <>
-      <Helmet>
-        <title>正在初始化 . . .</title>
-      </Helmet>
       <PageLoadingWaiting />
     </>;
   }

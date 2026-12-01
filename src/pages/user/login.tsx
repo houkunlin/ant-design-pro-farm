@@ -6,7 +6,6 @@ import { LoginForm, ProFormText } from "@ant-design/pro-components";
 import { currentUserQueryOptions } from '@/services/ant-design-pro/queries';
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { Tabs } from "antd";
-import { Helmet } from "react-helmet-async";
 import { useTranslation } from "react-i18next";
 import { useStyles } from "./styles.ts";
 
@@ -18,11 +17,6 @@ export default function Login() {
   const { setInitialState } = useInitialState();
   return (
     <div className={styles.container}>
-      <Helmet>
-        <title>
-          {t('menu.login')}
-        </title>
-      </Helmet>
       <div className={styles.lang}>
         <SelectLang />
       </div>
