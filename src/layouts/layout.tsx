@@ -5,17 +5,25 @@ import Loading from '@/loading.tsx';
 import { useInitialState } from '@/models';
 import type { MenuDataItem } from '@ant-design/pro-components';
 import { isDeepEqualReact, ProLayout, SettingDrawer } from '@ant-design/pro-components';
-import { Link, Outlet, useLocation, } from '@tanstack/react-router';
+import { Link, Outlet, useLocation, useRouter } from '@tanstack/react-router';
 import { isNil } from 'es-toolkit';
 import { Suspense, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import defaultSettings from '../../config/defaultSettings.ts';
-import menus from '../../config/menu.ts';
+import { buildMenuFromRoutes } from '../../config/menu.ts';
 
 export default function Layout() {
   const { t } = useTranslation();
+  const router = useRouter();
   const location = useLocation();
   const { initialState, setInitialState, access, loading } = useInitialState();
+  const menus = useMemo(
+    () => ({
+      path: '/',
+      children: buildMenuFromRoutes(router.routeTree.children),
+    }),
+    [router.routeTree.children],
+  );
   const settings = useMemo(() => {
     if (initialState?.settings) {
       return { ...defaultSettings, ...initialState.settings };

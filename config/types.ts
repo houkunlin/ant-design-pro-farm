@@ -20,6 +20,8 @@ export type IMenu = Omit<Route, 'path' | 'icon' | 'children'> & {
    * 子菜单
    */
   children?: IMenu[];
+  /** 菜单排序，数字越小越靠前 */
+  order?: number;
   /**
    * 不显示顶栏
    *

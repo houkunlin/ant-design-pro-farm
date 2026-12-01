@@ -1,14 +1,71 @@
-import { defineMenu } from './types';
+import type { AnyRoute } from '@tanstack/react-router';
+import type { IMenu } from './types';
 
-const menus = defineMenu({
-  path: '/',
-  children: [
-    {
-      path: '/',
-      name: 'home',
-      icon: 'home',
-    },
-  ]
-});
+/**
+ * 路由菜单元数据。
+ *
+ * 在 createFileRoute 的 staticData 中配置，菜单会从路由树自动生成。
+ */
+export type RouteStaticData = {
+  name?: string;
+  icon?: IMenu['icon'];
+  order?: number;
+  hideInMenu?: boolean;
+};
 
-export default menus;
+function joinRoutePath(parentPath: string, routePath?: string) {
+  if (!routePath) {
+    return parentPath;
+  }
+  if (routePath.startsWith('/')) {
+    return routePath;
+  }
+  return `${parentPath}/${routePath}`.replace(/\/+/g, '/');
+}
+
+function buildMenuItems(routes: readonly AnyRoute[], parentPath = ''): IMenu[] {
+  const items: IMenu[] = [];
+
+  for (const route of routes) {
+    const staticData = (route.options?.staticData ?? {}) as RouteStaticData;
+    const routePath = (route.options as { path?: string } | undefined)?.path;
+    const fullPath = joinRoutePath(parentPath, routePath);
+    const children = buildMenuItems(route.children ?? [], fullPath);
+
+    if (staticData.hideInMenu) {
+      continue;
+    }
+
+    if (!staticData.name) {
+      // 无菜单名的布局路由/重定向路由，子菜单上提
+      items.push(...children);
+      continue;
+    }
+
+    items.push({
+      path: fullPath || '/',
+      name: staticData.name,
+      icon: staticData.icon,
+      order: staticData.order,
+      children: children.length > 0 ? children : undefined,
+    });
+  }
+
+  return items.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+}
+
+type RouteCollection = readonly AnyRoute[] | object | undefined;
+
+function normalizeRoutes(routes: RouteCollection): readonly AnyRoute[] {
+  if (!routes) {
+    return [];
+  }
+  return Array.isArray(routes) ? routes : (Object.values(routes) as AnyRoute[]);
+}
+
+/**
+ * 从 TanStack Router 的路由树生成 ProLayout 菜单。
+ */
+export function buildMenuFromRoutes(routes: RouteCollection): IMenu[] {
+  return buildMenuItems(normalizeRoutes(routes));
+}
