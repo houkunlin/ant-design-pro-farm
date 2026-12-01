@@ -32,6 +32,10 @@ export default defineConfig({
     runtime: {
       isolate: true,
     },
+    // 编译期全局常量，源码中声明于 src/utils/typings.d.ts
+    define: {
+      SYSTEM_CONTEXT_PATH: JSON.stringify(process.env.SYSTEM_CONTEXT_PATH ?? ''),
+    },
   },
   // Dev Server 相关配置
   server: {
