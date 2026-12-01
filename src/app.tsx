@@ -68,15 +68,12 @@ export const layout = ({ initialState }: LayoutParams) => {
   return {
     actionsRender: (props) => {
       // console.log('actionsRender', props);
-      if (props.isMobile) return [];
       if (typeof window === 'undefined') return [];
-      return [
-        // props.layout !== 'side' && document.body.clientWidth > 1400 ? (
-        //   <SearchInput />
-        // ) : undefined,
-        <SelectLang key="lang" />,
-        <Question key="doc" />,
-      ];
+      const actions = [<SelectLang key="lang" />];
+      if (!props.isMobile) {
+        actions.push(<Question key="doc" />);
+      }
+      return actions;
     },
     avatarProps: {
       src: initialState?.currentUser?.avatar,
