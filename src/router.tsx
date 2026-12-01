@@ -2,9 +2,10 @@ import NotFound404 from "@/404.tsx";
 import PageLoadingWaiting from '@/components/PageLoadingWaiting';
 import { genSearchConfig, queryClient } from '@/config';
 import {
-  getAntdLocale,
   getDayjsLocale,
+  getDefaultAntdLocale,
   getDirection,
+  loadAntdLocale,
   normalizeLanguage,
 } from '@/config/antd-locale';
 import Loading from "@/loading.tsx";
@@ -14,10 +15,11 @@ import { enUSIntl, intlMap, ProConfigProvider } from "@ant-design/pro-components
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { createHashHistory, createRouter, RouterProvider, } from '@tanstack/react-router';
 import { ConfigProvider, theme } from "antd";
+import type { Locale } from 'antd/es/locale';
 import dayjs from 'dayjs';
 // @ts-ignore
 import JSONBigNumber from 'json-bignumber';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 
@@ -50,16 +52,36 @@ function TanStackApp() {
   const { initialState, access, loading } = useInitialState();
   const { i18n } = useTranslation();
   const language = normalizeLanguage(i18n.language);
-  const antdLocale = getAntdLocale(language);
+  const [antdLocale, setAntdLocale] = useState<Locale>(() => getDefaultAntdLocale());
   const dayjsLocale = getDayjsLocale(language);
   const direction = getDirection(language);
   const proIntl = intlMap[language as keyof typeof intlMap] ?? enUSIntl;
   const colorWeak = !!initialState?.settings?.colorWeak;
 
   useEffect(() => {
+    let active = true;
+    loadAntdLocale(language).then((locale) => {
+      if (active) {
+        setAntdLocale(locale);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [language]);
+
+  useEffect(() => {
     dayjs.locale(dayjsLocale);
     document.documentElement.lang = language;
     document.documentElement.dir = direction;
+
+    // ProLayout/SettingDrawer 通过全局 g_locale / umi_locale 读取文案，
+    // 这里同步 i18n 语言；ProLayout 未内置的语言回退到英文。
+    const proLayoutLocale = ['zh-CN', 'zh-TW', 'en-US', 'it-IT', 'ko-KR'].includes(language)
+      ? language
+      : 'en-US';
+    (window as Window & { g_locale?: string }).g_locale = proLayoutLocale;
+    window.localStorage.setItem('umi_locale', proLayoutLocale);
   }, [dayjsLocale, direction, language]);
 
   useEffect(() => {

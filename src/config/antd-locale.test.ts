@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
-  getAntdLocale,
   getDayjsLocale,
+  getDefaultAntdLocale,
   getDirection,
+  loadAntdLocale,
   normalizeLanguage,
 } from './antd-locale';
 
@@ -24,9 +25,13 @@ describe('normalizeLanguage', () => {
 });
 
 describe('locale mapping', () => {
-  it('返回 antd locale', () => {
-    expect(getAntdLocale('zh-CN')).toBeTruthy();
-    expect(getAntdLocale('en-US')).toBeTruthy();
+  it('返回默认 antd locale', () => {
+    expect(getDefaultAntdLocale()).toBeTruthy();
+  });
+
+  it('按需加载 antd locale', async () => {
+    await expect(loadAntdLocale('en-US')).resolves.toBeTruthy();
+    await expect(loadAntdLocale('unknown')).resolves.toBeTruthy();
   });
 
   it('返回 dayjs locale', () => {
