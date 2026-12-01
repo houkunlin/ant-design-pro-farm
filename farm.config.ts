@@ -113,7 +113,18 @@ export default defineConfig({
     cleanDevtoolsChunks(),
     // PostCSS 处理
     // farmPostcssPlugin(),
-    // 集成 svgr（Rust 原生实现），将 SVG 文件转换为 React 组件
+    // 集成 svgr，将 SVG 文件转换为 React 组件。
+    //
+    // 注意：这里使用 Rust 原生版 @farmfe/plugin-svgr 而非 JS 版
+    // @farmfe/js-plugin-svgr，原因是两者与 plugin-strip 的兼容性不同：
+    // - @farmfe/plugin-svgr（Rust）：与 strip 兼容，构建正常；性能更好，
+    //   但只支持 include/exclude glob 与 defaultClass/defaultStyle，
+    //   无法自定义 svgr 转换行为（icon、titleProp、removeViewBox 等 svgrOptions）；
+    // - @farmfe/js-plugin-svgr（JS，内部走 @svgr/core）：支持 svgrOptions 完整
+    //   自定义转换，但与本项目的 @farmfe/plugin-strip 同时启用时，会触发 SWC
+    //   source map 处理中文（多字节字符）的字节边界 panic 导致构建崩溃
+    //   （Farm 2.0.1 的 swc_common 21.0.2 bug）。
+    // 若后续不再使用 strip 或 Farm 修复该 bug，可换回 JS 版。
     svgrPlugin({
       include: ['src/**/*.svg'],
     }),
