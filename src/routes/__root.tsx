@@ -2,7 +2,7 @@ import AntdFeedback from "@/components/AntdFeedback";
 import type { RouteContextType } from "@/config";
 import { createRootRouteWithContext, HeadContent, Link, Outlet } from '@tanstack/react-router'
 import { App, Button, Result, Space } from "antd";
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense } from "react";
 
 const Devtools = process.env.NODE_ENV === 'development'
   ? lazy(() => import('@/components/Devtools'))
@@ -14,21 +14,13 @@ export const Route = createRootRouteWithContext<RouteContextType>()({
 });
 
 function RootLayout() {
-  // devtools 延迟挂载：首屏无需编译 router/query devtools 两大模块，
-  // 页面挂载 2 秒后再加载，避免拖慢首次访问（Farm 懒编译下这些模块单次编译耗时 8-10s）
-  const [showDevtools, setShowDevtools] = useState(false);
-  useEffect(() => {
-    const timer = setTimeout(() => setShowDevtools(true), 2000);
-    return () => clearTimeout(timer);
-  }, []);
-
   return <>
     <HeadContent />
     <App>
       <AntdFeedback />
       <Outlet />
     </App>
-    {Devtools && showDevtools && (
+    {Devtools && (
       <Suspense fallback={null}>
         <Devtools />
       </Suspense>
