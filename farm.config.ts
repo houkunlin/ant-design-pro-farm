@@ -2,6 +2,8 @@ import { defineConfig, type JsPlugin } from '@farmfe/core';
 import farmLessPlugin from '@farmfe/js-plugin-less';
 // import farmPostcssPlugin from "@farmfe/js-plugin-postcss";
 import farmJsPluginSvgr from '@farmfe/js-plugin-svgr';
+import reactPlugin from '@farmfe/plugin-react';
+import sassPlugin from '@farmfe/plugin-sass';
 import { tanstackRouter } from '@tanstack/router-plugin/vite';
 import * as path from 'node:path';
 import appConfig from './config/config';
@@ -71,35 +73,31 @@ export default defineConfig({
   envDir: 'env',
   // 插件配置
   plugins: [
-    [
-      '@farmfe/plugin-react',
-      {
-        refresh: isDev,
-        development: isDev,
-        runtime: 'automatic',
-      },
-    ],
-    [
-      '@farmfe/plugin-sass',
-      {
-        // 生成 source map，方便调试 Sass → CSS 的编译映射
-        sourceMap: true,
-        // 在 source map 中包含源文件内容，提高调试可读性
-        sourceMapIncludeSources: true,
-        // 警告信息仅包含 ASCII 字符，适合终端显示
-        alertAscii: true,
-        // 警告使用 ANSI 颜色加亮，可提高可读性
-        alertColor: true,
-        // 在输出 CSS 中加入 @charset "UTF-8" 声明，确保编码兼容
-        charset: true,
-        // 静默 Sass 依赖库中的警告，仅输出我们源码的警告:contentReference[oaicite:1]{index=1}
-        quietDeps: true,
-        // 控制编译过程日志的详细程度（false 表示简洁输出）
-        verbose: true,
-        // CSS 输出风格：'expanded'（可读，多行）或 'compressed'（压缩成一行）
-        style: isDev ? 'expanded' : 'compressed',
-      },
-    ],
+    reactPlugin({
+      refresh: isDev,
+      development: isDev,
+      runtime: 'automatic',
+    }),
+    // @farmfe/plugin-sass 的 d.ts 仅声明了 additionalData，但运行时 Rust 插件
+    // 实际支持 sourceMap/style 等更多选项（与字符串数组写法透传同一对象），这里做类型断言
+    sassPlugin({
+      // 生成 source map，方便调试 Sass → CSS 的编译映射
+      sourceMap: true,
+      // 在 source map 中包含源文件内容，提高调试可读性
+      sourceMapIncludeSources: true,
+      // 警告信息仅包含 ASCII 字符，适合终端显示
+      alertAscii: true,
+      // 警告使用 ANSI 颜色加亮，可提高可读性
+      alertColor: true,
+      // 在输出 CSS 中加入 @charset "UTF-8" 声明，确保编码兼容
+      charset: true,
+      // 静默 Sass 依赖库中的警告，仅输出我们源码的警告
+      quietDeps: true,
+      // 控制编译过程日志的详细程度（false 表示简洁输出）
+      verbose: true,
+      // CSS 输出风格：'expanded'（可读，多行）或 'compressed'（压缩成一行）
+      style: isDev ? 'expanded' : 'compressed',
+    } as unknown as Parameters<typeof sassPlugin>[0]),
     farmLessPlugin({}),
     // 生产构建后清理 devtools 孤儿 chunk
     cleanDevtoolsChunks(),
