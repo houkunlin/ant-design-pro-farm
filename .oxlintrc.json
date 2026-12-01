@@ -13,7 +13,12 @@
     "dist/**",
     "node_modules/**",
     "public/**",
-    "src/routeTree.gen.ts"
+    "src/routeTree.gen.ts",
+    "lambda/**",
+    "scripts/**",
+    ".history/**",
+    ".umi/**",
+    "mock/**"
   ],
   "rules": {
     "no-unused-vars": [
