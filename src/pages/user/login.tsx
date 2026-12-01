@@ -1,7 +1,10 @@
 import { Footer, SelectLang } from "@/components";
+import { queryClient } from "@/config";
+import { useInitialState } from "@/models";
 import { LockOutlined, UserOutlined } from "@ant-design/icons";
 import { LoginForm, ProFormText } from "@ant-design/pro-components";
-import { useNavigate } from "@tanstack/react-router";
+import { currentUserQueryOptions } from '@/services/ant-design-pro/queries';
+import { useNavigate, useSearch } from "@tanstack/react-router";
 import { Tabs } from "antd";
 import { Helmet } from "react-helmet-async";
 import { useTranslation } from "react-i18next";
@@ -11,6 +14,8 @@ export default function Login() {
   const { t } = useTranslation();
   const { styles } = useStyles();
   const navigate = useNavigate();
+  const search = useSearch({ from: '/user/login' });
+  const { setInitialState } = useInitialState();
   return (
     <div className={styles.container}>
       <Helmet>
@@ -39,9 +44,15 @@ export default function Login() {
             autoLogin: true,
           }}
           onFinish={async () => {
+            // 登录成功后拉取用户信息写入 initialState，再跳转到 redirect 指定页面或首页
+            const currentUser = await queryClient.fetchQuery({
+              ...currentUserQueryOptions,
+              staleTime: 0,
+            });
+            setInitialState((s) => ({ ...s, currentUser }));
             return new Promise(resolve => {
               setTimeout(() => {
-                navigate({ to: '/' });
+                navigate({ to: search.redirect ?? '/' });
                 resolve();
               }, 2000);
             })
