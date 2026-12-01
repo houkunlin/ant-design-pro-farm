@@ -5,7 +5,6 @@ import i18n from '@/config/i18n';
 import { queryClient } from '@/config/react-query';
 import type { InitialStateType, UseInitialStateType } from "@/models";
 import { currentUserQueryOptions } from '@/services/ant-design-pro/queries';
-import type { RequestConfig } from "@/utils";
 import { type ProLayoutProps, type Settings as LayoutSettings } from '@ant-design/pro-components';
 import { Link } from "@tanstack/react-router";
 import defaultSettings from '../config/defaultSettings';
@@ -177,10 +176,3 @@ export const layout = ({ initialState }: LayoutParams) => {
     ...settings,
   } as ProLayoutProps;
 };
-
-/**
- * @name request 配置，可以配置错误处理
- * 它基于 axios 和 ahooks 的 useRequest 提供了一套统一的网络请求和错误处理方案。
- * @doc https://umijs.org/docs/max/request#配置
- */
-export const request: RequestConfig = {};

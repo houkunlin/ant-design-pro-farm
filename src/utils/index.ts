@@ -1,6 +1,6 @@
 export * from './device.ts';
 export * from './time.ts';
-export * from './umijs/plugin-request';
+export * from './request.ts';
 
 export * from './access';
 export * from './access-token';
