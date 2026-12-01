@@ -1,6 +1,12 @@
 import NotFound404 from "@/404.tsx";
 import PageLoadingWaiting from '@/components/PageLoadingWaiting';
 import { genSearchConfig, queryClient } from '@/config';
+import {
+  getAntdLocale,
+  getDayjsLocale,
+  getDirection,
+  normalizeLanguage,
+} from '@/config/antd-locale';
 import Loading from "@/loading.tsx";
 import { type InitialStateType, type AccessType, useInitialState } from '@/models';
 import { routeTree } from '@/routeTree.gen';
@@ -8,10 +14,12 @@ import { ProConfigProvider } from "@ant-design/pro-components";
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { createHashHistory, createRouter, RouterProvider, } from '@tanstack/react-router';
 import { ConfigProvider, theme } from "antd";
+import dayjs from 'dayjs';
 // @ts-ignore
 import JSONBigNumber from 'json-bignumber';
 import { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
+import { useTranslation } from 'react-i18next';
 
 const history = createHashHistory();
 
@@ -40,7 +48,18 @@ declare module '@tanstack/react-router' {
  */
 function TanStackApp() {
   const { initialState, access, loading } = useInitialState();
+  const { i18n } = useTranslation();
+  const language = normalizeLanguage(i18n.language);
+  const antdLocale = getAntdLocale(language);
+  const dayjsLocale = getDayjsLocale(language);
+  const direction = getDirection(language);
   const colorWeak = !!initialState?.settings?.colorWeak;
+
+  useEffect(() => {
+    dayjs.locale(dayjsLocale);
+    document.documentElement.lang = language;
+    document.documentElement.dir = direction;
+  }, [dayjsLocale, direction, language]);
 
   useEffect(() => {
     document.body.classList.toggle('colorWeak', colorWeak);
@@ -79,6 +98,8 @@ function TanStackApp() {
       <QueryClientProvider client={queryClient}>
         <ConfigProvider
           getTargetContainer={() => container || document.body}
+          locale={antdLocale}
+          direction={direction}
           theme={themeConfig}
         >
           <ProConfigProvider dark={isDark} hashed={true}>

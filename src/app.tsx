@@ -1,6 +1,6 @@
 import bg1 from '@/assets/images/C2TWRpJpiC0AAAAAAAAAAAAAFl94AQBr.webp';
 import bg2 from '@/assets/images/F6vSTbj8KpYAAAAAAAAAAAAAFl94AQBr.webp';
-import { AvatarDropdown, AvatarName, Footer, Question } from "@/components";
+import { AvatarDropdown, AvatarName, Footer, Question, SelectLang } from "@/components";
 import { queryClient } from '@/config/react-query';
 import type { InitialStateType, UseInitialStateType } from "@/models";
 import { currentUserQueryOptions } from '@/services/ant-design-pro/queries';
@@ -73,6 +73,7 @@ export const layout = ({ initialState }: LayoutParams) => {
         // props.layout !== 'side' && document.body.clientWidth > 1400 ? (
         //   <SearchInput />
         // ) : undefined,
+        <SelectLang key="lang" />,
         <Question key="doc" />,
       ];
     },

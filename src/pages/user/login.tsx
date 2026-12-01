@@ -1,4 +1,4 @@
-import { Footer } from "@/components";
+import { Footer, SelectLang } from "@/components";
 import { LockOutlined, UserOutlined } from "@ant-design/icons";
 import { LoginForm, ProFormText } from "@ant-design/pro-components";
 import { useNavigate } from "@tanstack/react-router";
@@ -18,6 +18,9 @@ export default function Login() {
           {t('menu.login')}
         </title>
       </Helmet>
+      <div className={styles.lang}>
+        <SelectLang />
+      </div>
       <div
         style={{
           flex: '1',

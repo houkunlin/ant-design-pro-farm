@@ -8,5 +8,6 @@
 import Footer from './Footer';
 import { Question } from './RightContent';
 import { AvatarDropdown, AvatarName } from './RightContent/AvatarDropdown';
+import SelectLang from './SelectLang';
 
-export { Footer, Question, AvatarDropdown, AvatarName };
+export { Footer, Question, AvatarDropdown, AvatarName, SelectLang };
