@@ -7,9 +7,10 @@ import { routeTree } from '@/routeTree.gen';
 import { ProConfigProvider } from "@ant-design/pro-components";
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { createHashHistory, createRouter, RouterProvider, } from '@tanstack/react-router';
-import { ConfigProvider } from "antd";
+import { ConfigProvider, theme } from "antd";
 // @ts-ignore
 import JSONBigNumber from 'json-bignumber';
+import { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 
 const history = createHashHistory();
@@ -39,6 +40,15 @@ declare module '@tanstack/react-router' {
  */
 function TanStackApp() {
   const { initialState, access, loading } = useInitialState();
+  const colorWeak = !!initialState?.settings?.colorWeak;
+
+  useEffect(() => {
+    document.body.classList.toggle('colorWeak', colorWeak);
+    return () => {
+      document.body.classList.remove('colorWeak');
+    };
+  }, [colorWeak]);
+
   // console.log('TanStackApp return', initialState, access, loading);
   if (loading) {
     // 页面初始化中，数据加载中
@@ -51,29 +61,27 @@ function TanStackApp() {
   }
 
   const container = document.getElementById('root') as HTMLElement;
-  const darkProps =
-    initialState?.settings?.navTheme !== undefined
-      ? {
-        dark: initialState?.settings?.navTheme === 'realDark',
-      }
-      : {};
+  const isDark = initialState?.settings?.navTheme === 'realDark';
   const colorPrimary = initialState?.settings?.colorPrimary;
-  const colorPrimaryThemeProps = colorPrimary
-    ? {
-      token: {
-        colorPrimary: colorPrimary,
-      },
-    }
-    : {};
+  const themeConfig = {
+    algorithm: isDark ? theme.darkAlgorithm : theme.defaultAlgorithm,
+    ...(colorPrimary
+      ? {
+        token: {
+          colorPrimary: colorPrimary,
+        },
+      }
+      : {}),
+  };
 
   return (
     <>
       <QueryClientProvider client={queryClient}>
         <ConfigProvider
           getTargetContainer={() => container || document.body}
-          theme={colorPrimaryThemeProps}
+          theme={themeConfig}
         >
-          <ProConfigProvider {...darkProps} hashed={true}>
+          <ProConfigProvider dark={isDark} hashed={true}>
             <RouterProvider
               router={router}
               context={{ queryClient, initialState, access }}
