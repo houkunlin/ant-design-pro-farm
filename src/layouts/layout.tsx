@@ -11,6 +11,7 @@ import { Suspense, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import defaultSettings from '../../config/defaultSettings.ts';
 import { buildMenuFromRoutes } from '../../config/menu.ts';
+import './layout.less';
 
 export default function Layout() {
   const { t } = useTranslation();
