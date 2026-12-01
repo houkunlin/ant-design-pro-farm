@@ -1,6 +1,7 @@
 import bg1 from '@/assets/images/C2TWRpJpiC0AAAAAAAAAAAAAFl94AQBr.webp';
 import bg2 from '@/assets/images/F6vSTbj8KpYAAAAAAAAAAAAAFl94AQBr.webp';
 import { AvatarDropdown, AvatarName, Footer, Question, SelectLang } from "@/components";
+import i18n from '@/config/i18n';
 import { queryClient } from '@/config/react-query';
 import type { InitialStateType, UseInitialStateType } from "@/models";
 import { currentUserQueryOptions } from '@/services/ant-design-pro/queries';
@@ -161,8 +162,8 @@ export const layout = ({ initialState }: LayoutParams) => {
             paddingBlockStart: 12,
           }}
         >
-          <div>© {new Date().getFullYear()} XX 科技公司</div>
-          <div>by Ant Design</div>
+          <div>{i18n.t('app.footer.company', { year: new Date().getFullYear() })}</div>
+          <div>{i18n.t('app.footer.by')}</div>
         </div>
       );
     },

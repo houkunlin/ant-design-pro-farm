@@ -52,7 +52,7 @@ export default function Login() {
             items={[
               {
                 key: 'login',
-                label: '账号密码',
+                label: t('pages.login.accountLogin.tab'),
               }
             ]}
           />
@@ -63,11 +63,11 @@ export default function Login() {
               prefix: <UserOutlined />,
               autoComplete: 'username',
             }}
-            placeholder={'用户名/手机号/电子邮箱'}
+            placeholder={t('app.login.username.placeholder')}
             rules={[
               {
                 required: true,
-                message: '请输入用户名/手机号/电子邮箱',
+                message: t('pages.login.username.required'),
               },
             ]}
           />
@@ -79,11 +79,11 @@ export default function Login() {
               allowClear: true,
               autoComplete: 'password',
             }}
-            placeholder={'登录密码'}
+            placeholder={t('app.login.password.placeholder')}
             rules={[
               {
                 required: true,
-                message: '请输入登录密码',
+                message: t('pages.login.password.required'),
               },
             ]}
           />

@@ -7,6 +7,7 @@ import { createStyles } from 'antd-style';
 import { isNil } from 'es-toolkit';
 import React, { useCallback } from 'react';
 import { flushSync } from 'react-dom';
+import { useTranslation } from 'react-i18next';
 import HeaderDropdown from '../HeaderDropdown';
 
 export type GlobalHeaderRightProps = {
@@ -41,6 +42,7 @@ const useStyles = createStyles(({ token }) => {
 });
 
 export const AvatarDropdown: React.FC<GlobalHeaderRightProps> = ({ menu, children }) => {
+  const { t } = useTranslation();
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -111,7 +113,9 @@ export const AvatarDropdown: React.FC<GlobalHeaderRightProps> = ({ menu, childre
     return (
       <>
         <div style={{ display: 'flex', height: 26 }}>
-          <Link to={'/user/login'} search={{ redirect: pathname + search }}>登录</Link>
+          <Link to={'/user/login'} search={{ redirect: pathname + search }}>
+            {t('menu.login')}
+          </Link>
         </div>
       </>
     );
@@ -128,14 +132,14 @@ export const AvatarDropdown: React.FC<GlobalHeaderRightProps> = ({ menu, childre
         {
           key: 'base',
           icon: <UserOutlined />,
-          label: '基本设置',
+          label: t('menu.account.settings'),
         },
       ]
       : []),
     {
       key: 'logout',
       icon: <LogoutOutlined />,
-      label: '退出登录',
+      label: t('menu.account.logout'),
     },
   ];
 

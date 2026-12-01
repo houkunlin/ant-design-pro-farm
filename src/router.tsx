@@ -10,7 +10,7 @@ import {
 import Loading from "@/loading.tsx";
 import { type InitialStateType, type AccessType, useInitialState } from '@/models';
 import { routeTree } from '@/routeTree.gen';
-import { ProConfigProvider } from "@ant-design/pro-components";
+import { enUSIntl, intlMap, ProConfigProvider } from "@ant-design/pro-components";
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { createHashHistory, createRouter, RouterProvider, } from '@tanstack/react-router';
 import { ConfigProvider, theme } from "antd";
@@ -53,6 +53,7 @@ function TanStackApp() {
   const antdLocale = getAntdLocale(language);
   const dayjsLocale = getDayjsLocale(language);
   const direction = getDirection(language);
+  const proIntl = intlMap[language as keyof typeof intlMap] ?? enUSIntl;
   const colorWeak = !!initialState?.settings?.colorWeak;
 
   useEffect(() => {
@@ -102,7 +103,7 @@ function TanStackApp() {
           direction={direction}
           theme={themeConfig}
         >
-          <ProConfigProvider dark={isDark} hashed={true}>
+          <ProConfigProvider dark={isDark} hashed={true} intl={proIntl}>
             <RouterProvider
               router={router}
               context={{ queryClient, initialState, access }}
