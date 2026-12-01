@@ -1,4 +1,4 @@
-import { defineConfig } from '@farmfe/core';
+import { defineConfig, type JsPlugin } from '@farmfe/core';
 import farmLessPlugin from '@farmfe/js-plugin-less';
 // import farmPostcssPlugin from "@farmfe/js-plugin-postcss";
 import farmJsPluginSvgr from '@farmfe/js-plugin-svgr';
@@ -8,6 +8,31 @@ import appConfig from './config/config';
 
 const isDev = process.env.NODE_ENV === 'development';
 const isProd = process.env.NODE_ENV === 'production';
+
+/**
+ * 生产构建完成后，清理未被引用的 devtools 孤儿 chunk。
+ *
+ * Devtools 仅在开发环境通过动态 import 加载，生产条件为 false，
+ * 但构建器仍会为动态 import 生成 chunk，这里在 finalizeResources
+ * 阶段从资源表中移除，使其不会写入产物。
+ */
+function cleanDevtoolsChunks(): JsPlugin {
+  return {
+    name: 'farm-clean-devtools-chunks',
+    finalizeResources: {
+      executor: (param) => {
+        if (!isProd) return param.resourcesMap;
+        for (const key of Object.keys(param.resourcesMap)) {
+          const resource = param.resourcesMap[key];
+          if (/Devtools|TanStackRouterDevtools/i.test(resource.name)) {
+            delete param.resourcesMap[key];
+          }
+        }
+        return param.resourcesMap;
+      },
+    },
+  };
+}
 
 export default defineConfig({
   compilation: {
@@ -76,6 +101,8 @@ export default defineConfig({
       },
     ],
     farmLessPlugin({}),
+    // 生产构建后清理 devtools 孤儿 chunk
+    cleanDevtoolsChunks(),
     // PostCSS 处理
     // farmPostcssPlugin(),
     // 集成 svgr。SVGR 是一个用于将 SVG 转换为 React 组件的工具，Farm 提供了 Js 插件来支持 SVGR
