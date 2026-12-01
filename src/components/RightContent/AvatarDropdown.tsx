@@ -1,6 +1,6 @@
 import { useInitialState } from "@/models";
 import { outLogin } from '@/services/ant-design-pro/api';
-import { LogoutOutlined, UserOutlined, } from '@ant-design/icons';
+import { LogoutOutlined } from '@ant-design/icons';
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { Spin, type MenuProps } from 'antd';
 import { createStyles } from 'antd-style';
@@ -41,7 +41,7 @@ const useStyles = createStyles(({ token }) => {
   };
 });
 
-export const AvatarDropdown: React.FC<GlobalHeaderRightProps> = ({ menu, children }) => {
+export const AvatarDropdown: React.FC<GlobalHeaderRightProps> = ({ children }) => {
   const { t } = useTranslation();
   const location = useLocation();
   const navigate = useNavigate();
@@ -49,27 +49,23 @@ export const AvatarDropdown: React.FC<GlobalHeaderRightProps> = ({ menu, childre
   /**
    * 退出登录，并且将当前的 url 保存
    */
-  const loginOut = async () => {
+  const loginOut = useCallback(async () => {
     await outLogin();
-    const { search, pathname } = location;
-    const urlParams = new URL(window.location.href).searchParams;
-    /** 此方法会跳转到 redirect 参数所在的位置 */
-    const redirect = urlParams.get('redirect') ?? (search as any).redirect;
-    // Note: There may be security issues, please note
-    // location.pathname 获取到 hash path 路径值
+    const { searchStr, pathname } = location;
+    // hash 路由下 redirect 参数位于 location.search（已解析的 search 对象）中
+    const redirect = (location.search as { redirect?: string }).redirect;
     if (pathname !== '/user/login' && !redirect) {
       if (pathname === '/') {
         // 经过测试，退出登录后，框架能够正常移除需要登录的菜单
-        // window.location.reload();
         return;
       }
       navigate({
         to: '/user/login',
         replace: true,
-        search: new URLSearchParams({ redirect: pathname + search, }).toString()
+        search: { redirect: pathname + searchStr },
       });
     }
-  };
+  }, [location, navigate]);
   const { styles } = useStyles();
 
   const { initialState, setInitialState } = useInitialState();
@@ -82,11 +78,9 @@ export const AvatarDropdown: React.FC<GlobalHeaderRightProps> = ({ menu, childre
           setInitialState((s) => ({ ...s, currentUser: undefined }));
         });
         loginOut();
-        return;
       }
-      navigate({ to: `/current/${key}`, });
     },
-    [setInitialState, navigate],
+    [setInitialState, loginOut],
   );
 
   const loading = (
@@ -108,12 +102,10 @@ export const AvatarDropdown: React.FC<GlobalHeaderRightProps> = ({ menu, childre
   const { currentUser } = initialState;
 
   if (isNil(currentUser) || isNil(currentUser?.id) || isNil(currentUser?.nickname)) {
-    const { search, pathname } = window.location;
-
     return (
       <>
         <div style={{ display: 'flex', height: 26 }}>
-          <Link to={'/user/login'} search={{ redirect: pathname + search }}>
+          <Link to={'/user/login'} search={{ redirect: location.pathname + location.searchStr }}>
             {t('menu.login')}
           </Link>
         </div>
@@ -122,20 +114,6 @@ export const AvatarDropdown: React.FC<GlobalHeaderRightProps> = ({ menu, childre
   }
 
   const menuItems = [
-    ...(menu
-      ? [
-        // {
-        //   key: 'center',
-        //   icon: <UserOutlined />,
-        //   label: '个人中心',
-        // },
-        {
-          key: 'base',
-          icon: <UserOutlined />,
-          label: t('menu.account.settings'),
-        },
-      ]
-      : []),
     {
       key: 'logout',
       icon: <LogoutOutlined />,
