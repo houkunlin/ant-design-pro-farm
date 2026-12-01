@@ -1,9 +1,10 @@
 import { defineConfig, type JsPlugin } from '@farmfe/core';
 import farmLessPlugin from '@farmfe/js-plugin-less';
 // import farmPostcssPlugin from "@farmfe/js-plugin-postcss";
-import farmJsPluginSvgr from '@farmfe/js-plugin-svgr';
 import reactPlugin from '@farmfe/plugin-react';
 import sassPlugin from '@farmfe/plugin-sass';
+import stripPlugin from '@farmfe/plugin-strip';
+import svgrPlugin from '@farmfe/plugin-svgr';
 import { tanstackRouter } from '@tanstack/router-plugin/vite';
 import * as path from 'node:path';
 import appConfig from './config/config';
@@ -98,17 +99,23 @@ export default defineConfig({
       // CSS 输出风格：'expanded'（可读，多行）或 'compressed'（压缩成一行）
       style: isDev ? 'expanded' : 'compressed',
     } as unknown as Parameters<typeof sassPlugin>[0]),
+    // 仅生产构建启用：移除 debugger 语句与 console.* / assert.* 调用
+    ...(isProd
+      ? [
+          stripPlugin({
+            functions: ['console.*', 'assert.*'],
+            debugger: true,
+          }),
+        ]
+      : []),
     farmLessPlugin({}),
     // 生产构建后清理 devtools 孤儿 chunk
     cleanDevtoolsChunks(),
     // PostCSS 处理
     // farmPostcssPlugin(),
-    // 集成 svgr。SVGR 是一个用于将 SVG 转换为 React 组件的工具，Farm 提供了 Js 插件来支持 SVGR
-    farmJsPluginSvgr({
-      svgrOptions: {},
-      filters: {
-        resolvedPaths: ['src/.*/.*\\.svg$'],
-      },
+    // 集成 svgr（Rust 原生实现），将 SVG 文件转换为 React 组件
+    svgrPlugin({
+      include: ['src/**/*.svg'],
     }),
     // '@farmfe/plugin-react-components',
     // AutoImport({
