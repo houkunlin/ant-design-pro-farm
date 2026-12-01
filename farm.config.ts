@@ -4,6 +4,7 @@ import farmLessPlugin from '@farmfe/js-plugin-less';
 import farmJsPluginSvgr from '@farmfe/js-plugin-svgr';
 import { tanstackRouter } from '@tanstack/router-plugin/vite';
 import * as path from 'node:path';
+import appConfig from './config/config';
 
 const isDev = process.env.NODE_ENV === 'development';
 const isProd = process.env.NODE_ENV === 'production';
@@ -17,7 +18,7 @@ export default defineConfig({
     output: {
       path: 'dist',
       // publicPath: isProd ? 'https://cdn.com' : '/',
-      publicPath: isProd ? './' : '/',
+      publicPath: isProd ? appConfig.publicPath : '/',
       targetEnv: 'browser',
       filename: 'assets/[name]_[hash].[ext]',
       assetsFilename: 'static/[name].[ext]',
@@ -34,8 +35,8 @@ export default defineConfig({
   },
   // Dev Server 相关配置
   server: {
-    port: 9000,
-    proxy: {},
+    port: appConfig.devServer.port,
+    proxy: isDev ? appConfig.devServer.proxy : {},
   },
   // 配置环境变量加载路径
   envDir: 'env',
