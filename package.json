@@ -5,6 +5,7 @@
   "scripts": {
     "tsr:generate": "tsr generate",
     "tsr:watch": "tsr watch",
+    "pretypecheck": "tsr generate",
     "dev": "farm start",
     "start": "farm start",
     "build": "farm build",
@@ -45,7 +46,6 @@
     "react": "^19.3.1",
     "react-device-detect": "^2.2.3",
     "react-dom": "^19.3.1",
-    "react-helmet-async": "^3.2.0",
     "react-i18next": "^18.0.3",
     "sm-crypto": "^0.5.9",
     "valtio": "^2.3.2",
