@@ -1,5 +1,5 @@
 import { parseSearchWith, stringifySearchWith } from "@tanstack/react-router";
-import type { SearchParser, SearchSerializer } from "@tanstack/router-core";
+import type { SearchParser, SearchSerializer } from "@tanstack/react-router";
 // @ts-ignore
 import BigNumber from 'bignumber.js';
 
