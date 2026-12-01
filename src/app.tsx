@@ -98,12 +98,6 @@ export const layout = ({ initialState }: LayoutParams) => {
       }
       return (<Footer />);
     },
-    onPageChange: (location) => {
-      // 如果没有登录，重定向到 login
-      if (!initialState?.currentUser && location?.pathname !== loginPath) {
-        // history.push(loginPath);
-      }
-    },
     bgLayoutImgList: [
       {
         src: bg1,
