@@ -57,6 +57,13 @@ body,
   filter: invert(80%);
 }
 
+// 对齐官方：PageContainer 的 pageHeader 顶部留 8px。
+// 官方 pro-components 3.1.14-7 中该规则的注入顺序晚于 PageHeader 的 12px，
+// 而我们的 3.1.16-0 注入顺序相反导致 12px 反超，这里显式固定为 8px。
+.ant-pro-page-container .ant-pro-page-container-warp-page-header {
+  padding-block-start: 8px !important;
+}
+
 .ant-layout {
   min-height: 100vh;
 }
