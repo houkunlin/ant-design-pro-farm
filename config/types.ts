@@ -23,6 +23,12 @@ export type IMenu = Omit<Route, 'path' | 'icon' | 'children'> & {
   /** 菜单排序，数字越小越靠前 */
   order?: number;
   /**
+   * 菜单权限标识，无权限时不展示该菜单
+   *
+   * @see https://umijs.org/docs/max/layout-menu#xxxrender
+   */
+  access?: string;
+  /**
    * 不显示顶栏
    *
    * @see https://umijs.org/docs/max/layout-menu#xxxrender

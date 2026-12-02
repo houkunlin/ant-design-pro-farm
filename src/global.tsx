@@ -1,3 +1,9 @@
+import dayjs from 'dayjs';
+import relativeTime from 'dayjs/plugin/relativeTime';
+
+// 全局启用相对时间插件（fromNow/toNow 等），与官方 Ant Design Pro 对齐
+dayjs.extend(relativeTime);
+
 /**
  * 全局副作用入口。
  *
@@ -12,5 +18,3 @@ if (isProd && 'serviceWorker' in navigator) {
     });
   });
 }
-
-export {};

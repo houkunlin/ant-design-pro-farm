@@ -11,6 +11,12 @@ export type RouteStaticData = {
   icon?: IMenu['icon'];
   order?: number;
   hideInMenu?: boolean;
+  /**
+   * 菜单权限标识，无权限时不展示该菜单。
+   *
+   * 由 src/access.ts 的 check(key) 判定，例如 'admin'。
+   */
+  access?: string;
 };
 
 function joinRoutePath(parentPath: string, routePath?: string) {
@@ -47,6 +53,7 @@ function buildMenuItems(routes: readonly AnyRoute[], parentPath = ''): IMenu[] {
       name: staticData.name,
       icon: staticData.icon,
       order: staticData.order,
+      access: staticData.access,
       children: children.length > 0 ? children : undefined,
     });
   }
