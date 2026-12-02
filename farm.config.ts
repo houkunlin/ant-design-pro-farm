@@ -38,19 +38,26 @@ function cleanDevtoolsChunks(): JsPlugin {
 }
 
 /**
- * 用 config/config.ts 的 title 覆盖 index.html 的 <title>，
- * 使文档标题与应用配置保持单一来源（与官方 ant-design-pro 的 title 约定一致）。
+ * 用 config/config.ts 的配置替换 html 中的 %KEY% 占位符，使文档标题等
+ * 元信息与应用配置保持单一来源（对齐官方 ant-design-pro 的 title 约定）。
+ *
+ * 注：Farm 2.x 不原生支持 html 模板变量（实测 `<%= %>` 会被 html 转义为
+ * `&lt;=...` 原样输出），这里用不受转义影响的 %KEY% 占位符 + 插件注入。
  */
-function applyHtmlTitle(): JsPlugin {
+function applyHtmlTemplate(): JsPlugin {
   return {
-    name: 'farm-html-title',
+    name: 'farm-html-template',
     transformHtml: {
       order: 2,
       executor: ({ htmlResource }) => {
         const html = new TextDecoder().decode(new Uint8Array(htmlResource.bytes));
-        const newHtml = html.replace(
-          /<title>[\s\S]*?<\/title>/,
-          `<title>${appConfig.title}</title>`,
+        // 模板变量：html 里写 %TITLE% 即会被替换为 config/config.ts 的 title
+        const templateVars: Record<string, string> = {
+          TITLE: appConfig.title,
+        };
+        const newHtml = Object.entries(templateVars).reduce(
+          (acc, [key, value]) => acc.replaceAll(`%${key}%`, value),
+          html,
         );
         return {
           ...htmlResource,
@@ -139,8 +146,8 @@ export default defineConfig({
     farmLessPlugin({}),
     // 生产构建后清理 devtools 孤儿 chunk
     cleanDevtoolsChunks(),
-    // 用 config/config.ts 的 title 覆盖 html 标题
-    applyHtmlTitle(),
+    // html %KEY% 占位符注入（title 等元信息来自 config/config.ts）
+    applyHtmlTemplate(),
     // PostCSS 处理：自动读取根目录 postcss.config.mjs（autoprefixer 等）
     farmPostcssPlugin(),
     // 集成 svgr，将 SVG 文件转换为 React 组件。
