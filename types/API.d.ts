@@ -23,4 +23,21 @@ declare namespace API {
     // 查询得到的分页数据
     data: T[];
   };
+  /**
+   * 规则列表项（官方 table-list 示例页使用）
+   */
+  export type RuleListItem = {
+    key: number;
+    disabled?: boolean;
+    href?: string;
+    avatar?: string;
+    name?: string;
+    owner?: string;
+    desc?: string;
+    callNo?: number;
+    status?: number;
+    updatedAt?: string;
+    createdAt?: string;
+    progress?: number;
+  };
 }

@@ -1,6 +1,8 @@
 export * from './device.ts';
 export * from './time.ts';
 export * from './request.ts';
+export * from './format.ts';
+export * from './chinaDivision.ts';
 
 export * from './access';
 export * from './access-token';

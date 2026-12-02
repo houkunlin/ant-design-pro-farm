@@ -21,6 +21,8 @@ dist-ssr
 *.suo
 *.sln
 *.sw?
+.trae
+.trae-html-share-packages
 
 # @tanstack/react-router routeTree
 src/routeTree.gen.ts
