@@ -58,10 +58,11 @@ body,
 }
 
 // 对齐官方：PageContainer 的 pageHeader 顶部留 8px。
-// 官方 pro-components 3.1.14-7 中该规则的注入顺序晚于 PageHeader 的 12px，
-// 而我们的 3.1.16-0 注入顺序相反导致 12px 反超，这里显式固定为 8px。
-.ant-pro-page-container .ant-pro-page-container-warp-page-header {
-  padding-block-start: 8px !important;
+// 官方（umi 渲染链路）中 PageHeader 的 12px 样式先注册、PageContainer 的 8px 后注册，
+// 而本项目的渲染链路注册顺序相反导致 12px 反超。
+// 用更高特异性（3 个类 > 2 个类）覆盖，无需 !important，也不依赖注入顺序。
+.ant-pro-page-container .ant-pro-page-container-warp-page-header.ant-page-header-has-breadcrumb {
+  padding-block-start: 8px;
 }
 
 .ant-layout {
