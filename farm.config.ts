@@ -77,7 +77,7 @@ export default defineConfig({
     output: {
       path: 'dist',
       // publicPath: isProd ? 'https://cdn.com' : '/',
-      publicPath: isProd ? appConfig.publicPath : '/',
+      publicPath: isProd ? appConfig.publicPath : './',
       targetEnv: 'browser',
       filename: 'assets/[name]_[hash].[ext]',
       assetsFilename: 'static/[name].[ext]',
@@ -98,6 +98,8 @@ export default defineConfig({
     // 编译期全局常量，源码中声明于 src/utils/typings.d.ts
     define: {
       SYSTEM_CONTEXT_PATH: JSON.stringify(process.env.SYSTEM_CONTEXT_PATH ?? ''),
+      // 与上方 output.publicPath 保持同一取值来源，运行时用它拼接静态资源路径
+      PUBLIC_PATH: JSON.stringify(isProd ? appConfig.publicPath : '/'),
     },
   },
   // Dev Server 相关配置

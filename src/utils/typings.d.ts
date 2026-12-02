@@ -5,6 +5,14 @@
  */
 declare const SYSTEM_CONTEXT_PATH: string;
 
+/**
+ * 构建产物的 publicPath，与 farm.config.ts 的 compilation.output.publicPath 一致。
+ *
+ * 运行时值由 farm.config.ts 的 compilation.define 注入，用于拼接 sw.js 等
+ * 构建期资源路径，避免硬编码。
+ */
+declare const PUBLIC_PATH: string;
+
 declare module 'sm-crypto' {
   interface Sm4Options {
     padding?: 'pkcs#5' | 'pkcs#7' | 'none';
