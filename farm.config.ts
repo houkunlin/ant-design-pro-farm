@@ -56,7 +56,11 @@ export default defineConfig({
         '@/': path.join(process.cwd(), 'src'),
       },
     },
-    sourcemap: isDev ? 'all' : false,
+    sourcemap: isDev ? 'inline' : false,
+    // 开发环境关闭懒编译：启动时一次性全量编译所有页面，之后所有页面首次
+    // 访问即时加载（代价是启动时间变长，热缓存重启约 30-40s）。
+    // 默认开启时页面在首次访问时才编译，单页首次加载需要 5-10s。
+    lazyCompilation: false,
     runtime: {
       isolate: true,
     },
