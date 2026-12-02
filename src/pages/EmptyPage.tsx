@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 export default function EmptyPage() {
   const { t } = useTranslation();
   return (
-    <PageContainer pageHeaderRender={false}>
+    <PageContainer>
       <Card>
         <Result
           status={"404"}

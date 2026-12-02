@@ -83,7 +83,6 @@ export const layout = ({ initialState }: LayoutParams) => {
     },
     disableMobile: false,
     disableContentMargin: false,
-    breadcrumbRender: false,
     waterMarkProps: {
       content: initialState?.currentUser?.nickname,
     },
