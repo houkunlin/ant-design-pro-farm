@@ -127,6 +127,10 @@ function TanStackApp() {
           direction={direction}
           // 对齐官方 ant-design-pro：antd 6 输入组件填充式变体
           variant="filled"
+          // antd 6.7 起 Button 会通过 useVariant 继承全局 variant，
+          // 官方使用的 antd 6.6.7 中 Button 不继承（默认 outlined），这里显式还原，
+          // 避免重置等未指定 type 的默认按钮被 filled 化
+          button={{ variant: 'outlined' }}
           theme={themeConfig}
         >
           <ProConfigProvider dark={isDark} hashed={true} intl={proIntl}>
