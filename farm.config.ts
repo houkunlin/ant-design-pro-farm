@@ -37,6 +37,30 @@ function cleanDevtoolsChunks(): JsPlugin {
   };
 }
 
+/**
+ * 用 config/config.ts 的 title 覆盖 index.html 的 <title>，
+ * 使文档标题与应用配置保持单一来源（与官方 ant-design-pro 的 title 约定一致）。
+ */
+function applyHtmlTitle(): JsPlugin {
+  return {
+    name: 'farm-html-title',
+    transformHtml: {
+      order: 2,
+      executor: ({ htmlResource }) => {
+        const html = new TextDecoder().decode(new Uint8Array(htmlResource.bytes));
+        const newHtml = html.replace(
+          /<title>[\s\S]*?<\/title>/,
+          `<title>${appConfig.title}</title>`,
+        );
+        return {
+          ...htmlResource,
+          bytes: Array.from(new TextEncoder().encode(newHtml)),
+        };
+      },
+    },
+  };
+}
+
 export default defineConfig({
   compilation: {
     input: {
@@ -115,6 +139,8 @@ export default defineConfig({
     farmLessPlugin({}),
     // 生产构建后清理 devtools 孤儿 chunk
     cleanDevtoolsChunks(),
+    // 用 config/config.ts 的 title 覆盖 html 标题
+    applyHtmlTitle(),
     // PostCSS 处理：自动读取根目录 postcss.config.mjs（autoprefixer 等）
     farmPostcssPlugin(),
     // 集成 svgr，将 SVG 文件转换为 React 组件。
