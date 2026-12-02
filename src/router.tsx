@@ -107,9 +107,15 @@ function TanStackApp() {
       ? {
         token: {
           colorPrimary: colorPrimary,
+          // 对齐官方 ant-design-pro：全局字体使用 AlibabaSans
+          fontFamily: 'AlibabaSans, sans-serif',
         },
       }
-      : {}),
+      : {
+        token: {
+          fontFamily: 'AlibabaSans, sans-serif',
+        },
+      }),
   };
 
   return (
@@ -119,6 +125,8 @@ function TanStackApp() {
           getTargetContainer={() => container || document.body}
           locale={antdLocale}
           direction={direction}
+          // 对齐官方 ant-design-pro：antd 6 输入组件填充式变体
+          variant="filled"
           theme={themeConfig}
         >
           <ProConfigProvider dark={isDark} hashed={true} intl={proIntl}>
