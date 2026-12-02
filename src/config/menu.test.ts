@@ -18,13 +18,30 @@ describe('菜单从路由树生成', () => {
     expect(topNames).toContain('account');
   });
 
-  it('dashboard 分组包含 analysis/monitor/workplace', () => {
+  it('dashboard 分组包含 analysis/monitor/workplace 且路径完整', () => {
     const menus = buildMenuFromRoutes(routeTree.children);
     const dashboard = menus.find((m) => m.name === 'dashboard');
     expect(dashboard?.children?.map((c) => c.name)).toEqual([
       'analysis',
       'monitor',
       'workplace',
+    ]);
+    // 关键回归：子菜单 path 必须带父级前缀，否则点击失效
+    expect(dashboard?.children?.map((c) => c.path)).toEqual([
+      '/dashboard/analysis',
+      '/dashboard/monitor',
+      '/dashboard/workplace',
+    ]);
+  });
+
+  it('list/search 三级菜单路径完整', () => {
+    const menus = buildMenuFromRoutes(routeTree.children);
+    const list = menus.find((m) => m.name === 'list');
+    const search = list?.children?.find((c) => c.name === 'search-list');
+    expect(search?.children?.map((c) => c.path)).toEqual([
+      '/list/search/articles',
+      '/list/search/projects',
+      '/list/search/applications',
     ]);
   });
 

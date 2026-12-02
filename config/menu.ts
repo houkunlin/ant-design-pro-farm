@@ -23,10 +23,10 @@ function joinRoutePath(parentPath: string, routePath?: string) {
   if (!routePath) {
     return parentPath;
   }
-  if (routePath.startsWith('/')) {
-    return routePath;
-  }
-  return `${parentPath}/${routePath}`.replace(/\/+/g, '/');
+  // TanStack 文件路由中子路由的 options.path 是相对父级且带前导斜杠的路径
+  // （如父 /dashboard 下的子路由 path 为 '/analysis'），
+  // 必须拼接父路径才能得到完整的菜单跳转地址（/dashboard/analysis）。
+  return `${parentPath}${routePath}`.replace(/\/+/g, '/');
 }
 
 function buildMenuItems(routes: readonly AnyRoute[], parentPath = ''): IMenu[] {
