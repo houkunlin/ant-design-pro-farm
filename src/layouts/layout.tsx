@@ -64,12 +64,6 @@ export default function Layout() {
         menu={{
           locale: true,
           collapsedShowGroupTitle: true,
-          type: 'sub',
-        }}
-        token={{
-          header: {
-            colorBgMenuItemSelected: 'rgba(0,0,0,0.04)',
-          },
         }}
         contentStyle={{
           padding: 0,
