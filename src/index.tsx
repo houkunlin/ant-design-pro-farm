@@ -2,7 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@/config/i18n.ts';
 import '@/global';
-import TanStackApp from '@/router';
+import TanStackApp from '@/TanStackApp';
 
 import { getInitialState } from '@/app';
 import { useInitialState } from '@/models';
