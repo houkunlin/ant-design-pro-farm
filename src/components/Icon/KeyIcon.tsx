@@ -26,8 +26,8 @@ export function getIcon(icon?: IconKeyType | string): ForwardRefExoticComponent<
     return CustomIcon2;
   }
 
-  const icon1 = icon + 'outlined';
-  const icon2 = icon.replaceAll('-', '') + 'outlined';
+  const icon1 = (icon + 'outlined').toLowerCase();
+  const icon2 = (icon.replaceAll('-', '') + 'outlined').toLowerCase();
 
   const iconKeys = Object.keys(Icon);
   for (const key of iconKeys) {

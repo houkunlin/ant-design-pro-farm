@@ -95,6 +95,14 @@ export default function Layout() {
               </Link>
             );
           }
+          // 激活菜单项同样用 <a>(Link) 包裹，保证与未激活项高度一致
+          if (menuItemProps.path) {
+            return (
+              <Link to={menuItemProps.path} target={menuItemProps.target} replace={location.pathname === menuItemProps.path}>
+                {defaultDom}
+              </Link>
+            );
+          }
           return defaultDom;
         }}
         itemRender={(route, _, routes) => {
