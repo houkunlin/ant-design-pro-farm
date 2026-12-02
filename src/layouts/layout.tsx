@@ -65,9 +65,6 @@ export default function Layout() {
           locale: true,
           collapsedShowGroupTitle: true,
         }}
-        contentStyle={{
-          padding: 0,
-        }}
         formatMessage={(message) => {
           return t(message.id, message.defaultMessage ?? message.id) as any;
         }}

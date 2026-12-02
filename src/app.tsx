@@ -87,7 +87,6 @@ export const layout = ({ initialState }: LayoutParams) => {
     waterMarkProps: {
       content: initialState?.currentUser?.nickname,
     },
-    contentStyle: { padding: 0 },
     footerRender: (props) => {
       // @ts-ignore
       const breadcrumb = props.breadcrumb as Record<any, any>;
