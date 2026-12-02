@@ -1,5 +1,5 @@
 import type { AnyRoute } from '@tanstack/react-router';
-import type { IMenu } from './types';
+import type { IMenu } from './menu-types';
 
 /**
  * 路由菜单元数据。

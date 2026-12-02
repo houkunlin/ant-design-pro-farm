@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildMenuFromRoutes } from '../../config/menu';
+import { buildMenuFromRoutes } from './menu';
 import { routeTree } from '../routeTree.gen';
 
 describe('菜单从路由树生成', () => {
