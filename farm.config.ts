@@ -1,6 +1,6 @@
 import { defineConfig, type JsPlugin } from '@farmfe/core';
 import farmLessPlugin from '@farmfe/js-plugin-less';
-// import farmPostcssPlugin from "@farmfe/js-plugin-postcss";
+import farmPostcssPlugin from '@farmfe/js-plugin-postcss';
 import reactPlugin from '@farmfe/plugin-react';
 import sassPlugin from '@farmfe/plugin-sass';
 import stripPlugin from '@farmfe/plugin-strip';
@@ -111,8 +111,8 @@ export default defineConfig({
     farmLessPlugin({}),
     // 生产构建后清理 devtools 孤儿 chunk
     cleanDevtoolsChunks(),
-    // PostCSS 处理
-    // farmPostcssPlugin(),
+    // PostCSS 处理：自动读取根目录 postcss.config.mjs（autoprefixer 等）
+    farmPostcssPlugin(),
     // 集成 svgr，将 SVG 文件转换为 React 组件。
     //
     // 注意：这里使用 Rust 原生版 @farmfe/plugin-svgr 而非 JS 版

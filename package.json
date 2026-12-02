@@ -98,6 +98,11 @@
   "overrides": {
     "@ant-design/cssinjs": "2.1.2"
   },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ],
   "private": true,
   "engines": {
     "node": ">=22.0.0"
