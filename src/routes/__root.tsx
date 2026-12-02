@@ -1,5 +1,6 @@
 import AntdFeedback from "@/components/AntdFeedback";
 import type { RouteContextType } from "@/config";
+import GlobalStyles from "@/global.style.tsx";
 import { createRootRouteWithContext, HeadContent, Link, Outlet } from '@tanstack/react-router'
 import { App, Button, Result, Space } from "antd";
 import { lazy, Suspense } from "react";
@@ -16,6 +17,7 @@ export const Route = createRootRouteWithContext<RouteContextType>()({
 function RootLayout() {
   return <>
     <HeadContent />
+    <GlobalStyles />
     <App>
       <AntdFeedback />
       <Outlet />
